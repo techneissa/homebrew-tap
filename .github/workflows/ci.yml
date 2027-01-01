@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Ruby syntax
+        run: |
+          for f in Casks/*.rb; do
+            ruby -c "$f"
+          done
+
+      - name: Audit casks
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/techneissa/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$PWD" "$TAP_DIR"
+          for f in Casks/*.rb; do
+            name="$(basename "$f" .rb)"
+            brew audit --cask "techneissa/tap/$name"
+          done
