@@ -1,6 +1,6 @@
 cask "shrinkage" do
-  version "1.1.0"
-  sha256 "9b2ff5b3ec402ceb6bcafe1a39005ac539a94da86ac0c49d742ce1e16fcb6fc0"
+  version "1.1.1"
+  sha256 "ab184b4f37fa88a842ab4c7d2f2eebf42b41a6bcd7203689eacf239fc7e7b715"
 
   url "https://github.com/techneissa/Shrinkage/releases/download/v#{version}/Shrinkage-#{version}.zip"
   name "Shrinkage"
